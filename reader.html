@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reader</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bar">
+    <a class="btn" href="index.html">Back to library</a>
+    <span class="title" id="doc-title">Loading...</span>
+    <span id="zoom-controls" hidden>
+      <button class="btn" id="zoom-out" aria-label="Zoom out">-</button>
+      <button class="btn" id="zoom-in" aria-label="Zoom in">+</button>
+    </span>
+    <a class="btn primary" id="download" href="#" download>Download</a>
+  </div>
+  <div id="pdf-pages"></div>
+  <article id="md-content"></article>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>

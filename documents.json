@@ -1,0 +1,20 @@
+[
+  {
+	"id": "ExifTool_1",
+    "title": "How to download and install ExifTool",
+    "category": "Command-line tools",
+    "type": "pdf",
+    "file": "docs/How to download and install ExifTool.pdf",
+    "description": "A command-line tool for reading and editing file metadata.",
+    "cover": "covers/ExifTool.jpg"
+  },
+  {
+    "id": "ExifTool_2",
+    "title": "ExifTool Beginner's Guide",
+    "category": "Command-line tools",
+    "type": "pdf",
+    "file": "docs/ExifTool Beginner's Guide.pdf",
+    "description": "A command-line tool for reading and editing file metadata.",
+    "cover": "covers/ExifTool.jpg"
+  }
+]
