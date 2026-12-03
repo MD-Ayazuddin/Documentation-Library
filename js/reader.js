@@ -1,4 +1,4 @@
-// Reader page: finds the document by ?id=..., then shows it as PDF or Markdown.
+// Reader page: finds the document by id=..., then shows it as PDF or Markdown.
 
 const id = new URLSearchParams(location.search).get("id");
 const titleEl = document.getElementById("doc-title");
@@ -11,7 +11,7 @@ function showError(message) {
   mdContent.textContent = message;
 }
 
-// PDF: draw every page on a canvas. "zoom" scales the page width.
+// PDF: draw every page on a canvas.
 let pdf = null;
 let zoom = 1;
 
@@ -23,10 +23,22 @@ async function renderPdf() {
     const base = page.getViewport({ scale: 1 });
     const viewport = page.getViewport({ scale: width / base.width });
     const canvas = document.createElement("canvas");
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
+
+    // Phones have sharper screens (device pixel ratio 2 or 3). Draw the page with extra pixels
+    // so it stays sharp, but keep the total small enough for phone memory.
+    let ratio = Math.min(window.devicePixelRatio || 1, 3);
+    const maxPixels = 12000000;
+    while (ratio > 1 && viewport.width * viewport.height * ratio * ratio > maxPixels) ratio -= 0.5;
+
+    canvas.width = Math.floor(viewport.width * ratio);
+    canvas.height = Math.floor(viewport.height * ratio);
+    canvas.style.width = Math.floor(viewport.width) + "px";   // shown at normal size
     pdfPages.appendChild(canvas);
-    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+    await page.render({
+      canvasContext: canvas.getContext("2d"),
+      viewport,
+      transform: ratio === 1 ? null : [ratio, 0, 0, ratio, 0, 0]
+    }).promise;
   }
 }
 
