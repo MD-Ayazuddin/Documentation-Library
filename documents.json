@@ -22,7 +22,7 @@
     "title": "rar on linux guide",
     "category": "Command-line tools",
     "type": "pdf",
-    "file": "docs/rar on linux guide.pdf",
+    "file": "docs/rar on linux guide.PDF",
     "description": "A beginner's guide to installing rar and unrar in the Linux terminal.",
     "cover": "covers/rar_on_linux_guide.png"
   }
